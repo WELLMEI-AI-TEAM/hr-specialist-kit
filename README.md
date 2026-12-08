@@ -130,6 +130,6 @@ python -B scripts/package_skill.py
 
 上传 `dist/qoder/hr-specialist-2.1.0.zip`，选择 **技能（Skill）** 类型。ZIP 根目录只有一个技能入口，保留所有运行依赖，排除本地凭据、缓存、IDE/Git 元数据、运行结果和其他发布包。无外层目录，无子技能注册，不需要 MCP 服务或 `.qoder-plugin/plugin.json`。
 
-同目录 `.zip.sha256` 和 `.manifest.json` 用于核验；`icon.svg` 与 `SELF_TEST.md` 是单独填写发布表单的附件。许可证内容保持原样导出为 `LICENSE.txt`。
+同目录 `.zip.sha256` 和 `.manifest.json` 用于核验；`icon.png` / `icon.jpg` 与 `SELF_TEST.md` 是单独填写发布表单的附件。许可证内容保持原样导出为 `LICENSE.txt`。
 
 官方依据与逐步上架流程见 [Qoder 发布说明](docs/PUBLISHING.md)。自动验证不等同于 Qoder 安装、自然语言触发、市场审核或真实企业接口联调，实际完成范围以 [自测报告](docs/SELF_TEST.md) 为准。

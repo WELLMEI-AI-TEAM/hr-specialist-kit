@@ -18,12 +18,12 @@ python -B scripts/package_skill.py
 | hr-specialist-2.1.0.zip | Skill 上传文件，根目录直接为 SKILL.md，无外层文件夹 |
 | hr-specialist-2.1.0.zip.sha256 | 核对 ZIP 完整性，不作技能上传 |
 | hr-specialist-2.1.0.manifest.json | 文件与 SHA256 清单，不作技能上传 |
-| icon.svg | 市场图标，单独上传 |
+| icon.png / icon.jpg | 512 × 512 市场图标，任选一个单独上传 |
 | SELF_TEST.md | 自测报告草稿；补齐 Qoder 实机证据后作为审核附件上传 |
 
 固定白名单构建包含入口、13 个模块指南、规则、脚本、模板、虚构样例与回归测试，排除密钥、隐藏文件、缓存、运行结果及其他发布物。仓库 LICENSE 原字节导出为 LICENSE.txt，包内链接同步修正。文件时间固定以支持可复现构建。
 
-Qoder 官方要求：Skill ZIP 不超过 **20 MB**；SKILL.md 前置元数据必有 name 和 description；完整包含所引用的 scripts、references、assets。图标 PNG/JPG/GIF/WebP/SVG 不超过 **1 MB**；可选截图最多 6 张、16:9、每张不超过 1 MB。本项目提供 SVG 图标，不提供伪造的宿主截图。自测报告可为 Markdown、PDF 或 DOCX。
+Qoder 官方要求：Skill ZIP 不超过 **20 MB**；SKILL.md 前置元数据必有 name 和 description；完整包含所引用的 scripts、references、assets。图标 PNG/JPG/GIF/WebP/SVG 不超过 **1 MB**；可选截图最多 6 张、16:9、每张不超过 1 MB。本项目提供 PNG 和 JPG 图标，不提供伪造的宿主截图。自测报告可为 Markdown、PDF 或 DOCX。
 
 ## 填写发布表单
 

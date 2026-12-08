@@ -20,13 +20,14 @@ RELEASE_FILES = (
     'CONNECTORS.md', 'suite.json', 'assets/catalog/scenarios.json', 'assets/configs/query-connector.example.json',
     'references/hr-shared-rules.md', 'references/query-contract.md',
     'scripts/hr_security.py', 'scripts/hr_query.py', 'examples/queries/demo.json', 'tests/test_query.py',
-    'docs/PUBLISHING.md', 'docs/SELF_TEST.md', 'assets/marketplace/icon.svg',
+    'docs/PUBLISHING.md', 'docs/SELF_TEST.md',
+    'assets/marketplace/icon.png', 'assets/marketplace/icon.jpg',
 )
 MODULE_NAMES = ('hr-data-query', 'hr-employee-profile', 'hr-attendance-leave', 'hr-organization',
                'hr-approvals', 'hr-knowledge', 'hr-service-entry', 'hr-requisition', 'hr-position',
                'hr-talent-search', 'hr-applicant-tracking', 'hr-recruiting-todos', 'hr-recruitment-insights')
 RELEASE_FILES += tuple(f'references/modules/{name}.md' for name in MODULE_NAMES)
-RELEASE_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.py', '.csv', '.svg'}
+RELEASE_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.py', '.csv', '.png', '.jpg'}
 MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
 
 
@@ -49,12 +50,12 @@ def release_payload(root):
         if Path(name).suffix.lower() not in RELEASE_SUFFIXES:
             raise ValueError(f'发布文件类型不在项目白名单内: {name}')
         data = p.read_bytes()
-        if name == 'assets/marketplace/icon.svg' and len(data) > 1024 * 1024:
+        if name in ('assets/marketplace/icon.png', 'assets/marketplace/icon.jpg') and len(data) > 1024 * 1024:
             raise ValueError('市场图标超过 1 MB')
         if p.name == 'SKILL.md' and data.startswith(b'\xef\xbb\xbf'):
             raise ValueError(f'SKILL.md 必须为无 BOM UTF-8: {name}')
-        text = data.decode('utf-8')
         if name.endswith('.md'):
+            text = data.decode('utf-8')
             text = re.sub(r'(\]\()((?:\.\./)*LICENSE)(\))', r'\1\2.txt\3', text)
             text = text.replace('├── LICENSE                   ', '├── LICENSE.txt               ')
             data = text.encode('utf-8')
@@ -76,6 +77,8 @@ def release_payload(root):
     if json.loads(payload['assets/catalog/scenarios.json']).get('version') != version:
         raise ValueError('场景目录版本与套件版本不一致')
     for name, raw in payload.items():
+        if not name.endswith('.md'):
+            continue
         text = raw.decode('utf-8')
         if name.endswith('SKILL.md'):
             match = re.search(r'^  version: "([^"]+)"\r?$', text, re.MULTILINE)
@@ -125,7 +128,8 @@ def package(root=ROOT):
         json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     # Provide separate copies for the marketplace publication form.
     (dest / 'SELF_TEST.md').write_bytes(payload['docs/SELF_TEST.md'])
-    (dest / 'icon.svg').write_bytes(payload['assets/marketplace/icon.svg'])
+    for extension in ('png', 'jpg'):
+        (dest / f'icon.{extension}').write_bytes(payload[f'assets/marketplace/icon.{extension}'])
     return target, digest
 
 
