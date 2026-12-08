@@ -1,6 +1,6 @@
 {
   "name": "hr-specialist",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "internal_rules": "references/hr-shared-rules.md",
   "internal_rules_registered": false,
   "description": "一个 HR 专家 Skill，内含员工自助与招聘协作 13 个业务模块，支持授权只读查询、脱敏和业务入口引导。",

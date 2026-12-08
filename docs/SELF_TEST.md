@@ -1,4 +1,4 @@
-# HR专家 2.1.0 · Qoder Skill 自测报告
+# HR专家 2.1.1 · Qoder Skill 自测报告
 
 - 测试日期：2026-12-08（Asia/Shanghai）。
 - 类型与标识：技能（Skill），hr-specialist；单入口，13 个内部模块，102 个登记场景。
@@ -15,8 +15,8 @@
 |---|---|---|
 | 源码回归 | 88 项通过 | python -B -m unittest discover -s tests -q |
 | 解压包独立回归 | 88 项通过 | 将 ZIP 解压到临时技能目录后运行同一命令，未引用仓库外运行依赖 |
-| 单入口与分发结构 | 通过 | 只有根 SKILL.md；13 个模块指南；无子技能注册、OpenAI 元数据、隐藏配置或外层项目目录；版本与本地文档引用闭合 |
-| 前置元数据 | 通过 | skill-creator quick_validate 检查唯一入口，name 与 description 合法、无 BOM |
+| 单入口与分发结构 | 通过 | 只有根 SKILL.md；13 个模块指南；单一技能注册；不含隐藏配置或外层项目目录；版本与本地文档引用闭合 |
+| 前置元数据 | 通过 | 技能格式校验：唯一入口，name 与 description 合法、无 BOM |
 | 16 组虚构演示 | 全部通过 | 在技能安装目录以外工作区逐场景执行 --demo，生成 result.json / report.md；全部保留 demo=true |
 | 未配置业务连接 | 符合预期 | approval.pending 返回 not_connected、空 records、退出码 2，不伪造查询结果 |
 | 输出防覆盖 | 符合预期 | 重复写入已存在的演示目录返回 invalid_request，已有 result.json 字节不变 |
@@ -57,4 +57,4 @@ python -B scripts/hr_query.py query --scenario approval.pending
 
 最后一条应返回 not_connected、退出码 2；这是预期降级，不是查询成功。真实接口异常、越权、字段脱敏等验证使用本机虚构网关或假响应，不能视为真实企业服务可用证据。
 
-当前状态：已准备上传材料，Qoder 实机自测及市场提交尚待完成。
+当前状态：本次为重新提交准备的修订包，审核结果以 Qoder 发布中心为准；Qoder 实机自测与真实企业联调尚未在本地核验。

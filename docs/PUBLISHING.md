@@ -1,6 +1,6 @@
 # Qoder 单 Skill 发布说明
 
-版本 **2.1.0**；唯一标识 `hr-specialist`。此分支将 13 个业务技能整合为内部指南，只注册一个 Skill。源版本见 [suite.json](../suite.json)。
+版本 **2.1.1**；唯一标识 `hr-specialist`。此分支将 13 个业务技能整合为内部指南，只注册一个 Skill。源版本见 [suite.json](../suite.json)。
 
 ## 准备上传材料
 
@@ -15,9 +15,9 @@ python -B scripts/package_skill.py
 
 | 文件 | 用途 |
 |---|---|
-| hr-specialist-2.1.0.zip | Skill 上传文件，根目录直接为 SKILL.md，无外层文件夹 |
-| hr-specialist-2.1.0.zip.sha256 | 核对 ZIP 完整性，不作技能上传 |
-| hr-specialist-2.1.0.manifest.json | 文件与 SHA256 清单，不作技能上传 |
+| hr-specialist-2.1.1.zip | Skill 上传文件，根目录直接为 SKILL.md，无外层文件夹 |
+| hr-specialist-2.1.1.zip.sha256 | 核对 ZIP 完整性，不作技能上传 |
+| hr-specialist-2.1.1.manifest.json | 文件与 SHA256 清单，不作技能上传 |
 | icon.png / icon.jpg | 512 × 512 市场图标，任选一个单独上传 |
 | SELF_TEST.md | 自测报告草稿；补齐 Qoder 实机证据后作为审核附件上传 |
 
@@ -31,7 +31,7 @@ Qoder 官方要求：Skill ZIP 不超过 **20 MB**；SKILL.md 前置元数据必
 2. 选择 **技能（Skill）**，上传 ZIP，检查解析结果为 `hr-specialist`、根目录一个 SKILL.md，且所有引用资源齐全。
 3. 填写展示名、图标、分类、简介、详情、版本和作者；分类从当时页面的办公/人力相关选项中选择。作者填写真实发布账号或团队，不编造认证信息。
 4. 依 [自测报告](SELF_TEST.md) 在实际 Qoder 中测试安装、自然语言触发、资源加载和脚本执行，记录客户端版本与对话证据。真实企业数据未联调须保留说明。不要把报告的“待验证”项目改为通过而不实际执行。
-5. 上传补齐的自测报告与可选截图，预览信息无误后提交审核。生成包、提交审核、审核通过、可搜索是不同状态；本分支未提交市场审核。
+5. 上传补齐的自测报告与可选截图，预览信息无误后提交审核。生成包、提交审核、审核通过、可搜索是不同状态；当前修订包需重新提交审核，状态以 Qoder 发布中心为准。
 
 独立 Skill 无需填写 MCP 服务配置。若页面要求 `.qoder-plugin/plugin.json`，先检查是否错选“插件（Plugin）”类型；不要为本单技能虚构插件清单。若确为 Skill 类型仍报错，保留报错与 ZIP 目录清单向平台反馈。
 
@@ -39,7 +39,7 @@ Qoder 官方要求：Skill ZIP 不超过 **20 MB**；SKILL.md 前置元数据必
 
 - 展示名：HR专家
 - 标识：hr-specialist
-- 版本：2.1.0
+- 版本：2.1.1
 - 简介：一个 Skill 覆盖员工自助与招聘协作，提供授权只读查询、敏感字段脱敏、可信办理入口，以及无需联网的人事模板和本地计算。
 - 标签建议：人力资源、员工自助、招聘协作、考勤假期、HRBP。
 
