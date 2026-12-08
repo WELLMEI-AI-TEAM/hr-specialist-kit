@@ -329,6 +329,20 @@ class ConnectorTests(unittest.TestCase):
 
 
 class PackagingTests(unittest.TestCase):
+    def test_release_rejects_multiple_registered_skills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in release.RELEASE_FILES:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(release.source_path(ROOT, name).read_bytes())
+            metadata = json.loads((root / 'suite.json').read_text(encoding='utf-8'))
+            metadata['registered_skill_count'] = 2
+            (root / 'suite.json').write_text(json.dumps(metadata), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                release.package(root)
+            self.assertFalse((root / 'dist').exists())
+
     def test_release_allowlist_and_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
@@ -340,14 +354,18 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(len(digest), 64)
             suite_version = json.loads((target / 'suite.json').read_text(encoding='utf-8'))['version']
             self.assertEqual(zip_path.name, f'hr-specialist-{suite_version}.zip')
-            self.assertEqual(zip_path.parent, (target / 'dist/skillhub').resolve())
+            self.assertEqual(zip_path.parent, (target / 'dist/qoder').resolve())
             manifest = json.loads((zip_path.parent / f'hr-specialist-{suite_version}.manifest.json').read_text(encoding='utf-8'))
             self.assertEqual(manifest['sha256'], digest)
             self.assertEqual({f['path'] for f in manifest['files']}, set(release.RELEASE_FILES))
             with zipfile.ZipFile(zip_path) as z:
                 self.assertIsNone(z.testzip())
                 self.assertEqual(set(z.namelist()), set(release.RELEASE_FILES))
-                self.assertIn('SKILL.md', z.namelist())
+                self.assertEqual([n for n in z.namelist() if Path(n).name == 'SKILL.md'], ['SKILL.md'])
+                self.assertFalse(any(n.startswith(('skills/', 'agents/', '.qoder-plugin/')) for n in z.namelist()))
+                self.assertLessEqual(zip_path.stat().st_size, release.MAX_ARCHIVE_BYTES)
+                self.assertEqual(manifest['registered_skill_count'], 1)
+                self.assertEqual(manifest['business_module_count'], 13)
                 self.assertNotIn('LICENSE', z.namelist())
                 self.assertEqual(z.read('LICENSE.txt'), release.source_path(ROOT, 'LICENSE.txt').read_bytes())
                 self.assertIn(b'](LICENSE.txt)', z.read('README.md'))

@@ -44,19 +44,28 @@ def run_live(scenario='attendance.balance', params=None, who=None, result=None):
 
 
 class CatalogTests(unittest.TestCase):
-    def test_all_13_skills_and_102_scenarios(self):
+    def test_catalog_module_filter_and_legacy_alias(self):
+        for option in ('--module', '--skill'):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(query.main(['catalog', option, 'hr-attendance-leave']), 0)
+            rows = json.loads(output.getvalue())
+            self.assertTrue(rows)
+            self.assertEqual({s['skill'] for s in rows}, {'hr-attendance-leave'})
+
+    def test_single_skill_13_modules_and_102_scenarios(self):
         suite = json.loads((ROOT / 'suite.json').read_text(encoding='utf-8'))
         catalog = query.catalog()['scenarios']
-        self.assertEqual(suite['business_skill_count'], 13)
-        self.assertEqual(len(suite['skills']), 13)
+        self.assertEqual(suite['registered_skill_count'], 1)
+        self.assertEqual(suite['business_module_count'], 13)
+        self.assertEqual(len(suite['modules']), 13)
         self.assertEqual(len(catalog), 102)
         self.assertEqual(len({s['id'] for s in catalog}), 102)
-        self.assertEqual({s['skill'] for s in catalog} | {'hr-data-query'}, {s['name'] for s in suite['skills']})
+        self.assertEqual({s['skill'] for s in catalog} | {'hr-data-query'}, {s['name'] for s in suite['modules']})
         self.assertFalse(suite['internal_rules_registered'])
         self.assertTrue((ROOT / suite['internal_rules']).is_file())
-        self.assertNotIn('hr-shared-rules', {s['name'] for s in suite['skills']})
-        for s in suite['skills']:
-            self.assertTrue((ROOT / 'skills' / s['name'] / 'SKILL.md').is_file())
+        self.assertNotIn('hr-shared-rules', {s['name'] for s in suite['modules']})
+        for s in suite['modules']:
+            self.assertTrue((ROOT / s['guide']).is_file())
 
     def test_writes_are_only_guides(self):
         guide = {'talent.start_entry', 'talent.cancel_entry', 'insight.interview_quality_entry', 'insight.competitor_analysis_entry'}

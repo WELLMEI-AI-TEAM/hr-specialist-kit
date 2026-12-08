@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="HR专家">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#164E63"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="194" cy="165" r="43" fill="#F0FDFA"/>
+<circle cx="316" cy="183" r="34" fill="#99F6E4"/>
+<path d="M108 292v-22a86 68 0 0 1 172 0v22z" fill="#F0FDFA"/>
+<path d="M284 292v-22c0-28-9-48-22-63a69 64 0 0 1 123 43v42z" fill="#99F6E4"/>
+<path d="M161 342v68m0-34h43m0-34v68m42 0v-68h26c34 0 34 37 0 37h-26m27 0 25 31" fill="none" stroke="#F0FDFA" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378" cy="356" r="38" fill="#5EEAD4"/><path d="m361 356 12 12 23-25" fill="none" stroke="#134E4A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

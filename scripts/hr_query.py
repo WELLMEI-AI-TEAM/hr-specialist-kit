@@ -287,7 +287,8 @@ def render(result):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
-    c = sub.add_parser('catalog'); c.add_argument('--skill')
+    c = sub.add_parser('catalog')
+    c.add_argument('--module', '--skill', dest='module', help='业务模块 ID（--skill 为兼容别名）')
     for command in ('query', 'poll'):
         q = sub.add_parser(command)
         if command == 'query': q.add_argument('--scenario', required=True)
@@ -299,7 +300,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.command == 'catalog':
         data = catalog()
-        print(json.dumps([s for s in data['scenarios'] if not args.skill or s['skill'] == args.skill], ensure_ascii=False, indent=2))
+        print(json.dumps([s for s in data['scenarios'] if not args.module or s['skill'] == args.module], ensure_ascii=False, indent=2))
         return 0
     try:
         if args.demo and (args.config or args.prompt_key):
